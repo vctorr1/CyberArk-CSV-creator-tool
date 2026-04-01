@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CyberArkCsvGenerator.Domain\CyberArkCsvGenerator.Domain.csproj" />
+    <ProjectReference Include="..\CyberArkCsvGenerator.Application\CyberArkCsvGenerator.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

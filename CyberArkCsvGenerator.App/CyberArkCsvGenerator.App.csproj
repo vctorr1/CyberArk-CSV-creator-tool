@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CyberArkCsvGenerator.Domain\CyberArkCsvGenerator.Domain.csproj" />
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\CyberArkCsvGenerator.Application\Abstractions\*.cs" LinkBase="Imported\Application\Abstractions" />
+    <Compile Include="..\CyberArkCsvGenerator.Application\Services\*.cs" LinkBase="Imported\Application\Services" />
+    <Compile Include="..\CyberArkCsvGenerator.Infrastructure\Options\*.cs" LinkBase="Imported\Infrastructure\Options" />
+    <Compile Include="..\CyberArkCsvGenerator.Infrastructure\Services\*.cs" LinkBase="Imported\Infrastructure\Services" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+</Project>

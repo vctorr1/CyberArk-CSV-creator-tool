@@ -1,0 +1,60 @@
+<Window x:Class="CyberArkCsvGenerator.App.PreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Preview editable"
+        Height="780"
+        Width="1380"
+        MinHeight="620"
+        MinWidth="1080">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="340" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock FontSize="24" FontWeight="SemiBold" Text="Preview editable" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}" Text="{Binding Summary}" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}" Text="{Binding StatusMessage}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock FontWeight="SemiBold" Text="AccountDescription / Ticket ITSM" />
+                    <TextBox Text="{Binding AccountDescription, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="0,0,0,8"
+                               Foreground="{StaticResource MutedBrush}"
+                               Text="Se aplica a todas las filas y tambien al nombre del fichero exportado." />
+                    <Button HorizontalAlignment="Right" Content="Exportar CSV" Command="{Binding ExportCsvCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Rows}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  FrozenColumnCount="2"
+                  EnableRowVirtualization="True"
+                  VirtualizingPanel.IsVirtualizing="True"
+                  VirtualizingPanel.VirtualizationMode="Recycling">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Address" Binding="{Binding AssetAddress, UpdateSourceTrigger=PropertyChanged}" Width="160" />
+                <DataGridTextColumn Header="UserName" Binding="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" Width="170" />
+                <DataGridTextColumn Header="AccountName" Binding="{Binding AccountName, UpdateSourceTrigger=PropertyChanged}" Width="170" />
+                <DataGridTextColumn Header="AccountDescription" Binding="{Binding AccountDescription}" Width="180" IsReadOnly="True" />
+                <DataGridTextColumn Header="Safe" Binding="{Binding SafeName, UpdateSourceTrigger=PropertyChanged}" Width="160" />
+                <DataGridTextColumn Header="Platform" Binding="{Binding PlatformId, UpdateSourceTrigger=PropertyChanged}" Width="140" />
+                <DataGridTextColumn Header="Group" Binding="{Binding GroupName, UpdateSourceTrigger=PropertyChanged}" Width="120" />
+                <DataGridTextColumn Header="DeviceType" Binding="{Binding DeviceType, UpdateSourceTrigger=PropertyChanged}" Width="120" />
+                <DataGridTextColumn Header="Management" Binding="{Binding AutomaticManagementEnabled, UpdateSourceTrigger=PropertyChanged}" Width="130" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
