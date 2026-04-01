@@ -16,13 +16,24 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="14" Margin="0,0,0,14">
+        <Border Grid.Row="0"
+                Background="{StaticResource CardBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="16"
+                Padding="14"
+                Margin="0,0,0,14">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Left">
                     <TextBlock FontSize="22" FontWeight="SemiBold" Text="CyberArk CSV Generator" />
                     <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}" Text="{Binding StatusMessage}" TextWrapping="Wrap" />
                 </StackPanel>
-                <Border DockPanel.Dock="Right" Background="{StaticResource AccentSoftBrush}" CornerRadius="12" Padding="12,8">
+                <Border DockPanel.Dock="Right"
+                        Background="{StaticResource AccentSoftBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="12,8">
                     <TextBlock Text="{Binding AssetSummary}" />
                 </Border>
             </DockPanel>
@@ -37,12 +48,23 @@
                             <ColumnDefinition Width="0.95*" />
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="0,0,10,0">
+                        <Border Grid.Column="0"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="0,0,10,0">
                             <StackPanel>
                                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Carga de activos" />
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="{Binding InputModeSummary}" />
 
-                                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="12" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{StaticResource SurfaceAltBrush}"
+                                        BorderBrush="{StaticResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="12"
+                                        Margin="0,0,0,14">
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold" Text="Ticket ITSM / AccountDescription" />
                                         <TextBox Text="{Binding AccountDescription, UpdateSourceTrigger=PropertyChanged}" />
@@ -50,7 +72,12 @@
                                     </StackPanel>
                                 </Border>
 
-                                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="12" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{StaticResource SurfaceAltBrush}"
+                                        BorderBrush="{StaticResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="12"
+                                        Margin="0,0,0,14">
                                     <StackPanel Orientation="Horizontal">
                                         <RadioButton Content="Cargar archivo CSV/TXT" IsChecked="{Binding IsFileMode}" />
                                         <RadioButton Content="Pegar lista manual" IsChecked="{Binding IsManualMode}" />
@@ -84,7 +111,12 @@
                                     <Button Content="Limpiar" Command="{Binding ResetInputCommand}" Style="{StaticResource SecondaryButtonStyle}" />
                                 </WrapPanel>
 
-                                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="12" Margin="0,8,0,0">
+                                <Border Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="12"
+                                        Margin="0,8,0,0">
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold" Text="Vista previa de entrada" />
                                         <TextBlock Margin="0,6,0,0" FontFamily="Consolas" Foreground="{StaticResource MutedBrush}" Text="{Binding ImportPreviewText}" TextWrapping="Wrap" />
@@ -93,7 +125,13 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="10,0,0,0">
+                        <Border Grid.Column="1"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="10,0,0,0">
                             <StackPanel>
                                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Preparacion de ejecucion" />
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="Selecciona la plantilla, revisa los ajustes y abre la preview editable en una ventana independiente." />
@@ -117,7 +155,12 @@
                                     </StackPanel>
                                 </Expander>
 
-                                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="12" Margin="0,14,0,8">
+                                <Border Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="12"
+                                        Margin="0,14,0,8">
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold" Text="Resumen operativo" />
                                         <TextBlock Margin="0,6,0,0" Text="{Binding TemplateSummary}" TextWrapping="Wrap" />
@@ -140,7 +183,13 @@
                             <ColumnDefinition Width="1.35*" />
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="0,0,10,0">
+                        <Border Grid.Column="0"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="0,0,10,0">
                             <StackPanel>
                                 <DockPanel LastChildFill="False">
                                     <StackPanel DockPanel.Dock="Left">
@@ -172,7 +221,13 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="10,0,0,0">
+                        <Border Grid.Column="1"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="10,0,0,0">
                             <StackPanel>
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Left" FontSize="20" FontWeight="SemiBold" Text="Grupos de cuentas" />
@@ -183,7 +238,7 @@
                                 <ItemsControl ItemsSource="{Binding SelectedTemplate.Groups}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="#16000000" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,0,12">
+                                            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,0,12">
                                                 <StackPanel>
                                                     <DockPanel LastChildFill="False">
                                                         <StackPanel DockPanel.Dock="Left">
@@ -230,7 +285,7 @@
 
                                                         <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,12,0">
                                                             <TextBlock FontWeight="SemiBold" Text="Numero de cuentas por activo" />
-                                                            <Border Background="{StaticResource CardBrush}" BorderBrush="#22000000" BorderThickness="1" CornerRadius="12" Padding="8">
+                                                            <Border Background="{StaticResource InputBackgroundBrush}" BorderBrush="{StaticResource InputBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="8">
                                                                 <Grid>
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="Auto" />
@@ -275,7 +330,13 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="0,0,10,0">
+                        <Border Grid.Column="0"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="0,0,10,0">
                             <StackPanel>
                                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Safes personalizados" />
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="Se guardan cifrados por usuario y aparecen en todos los combos de safe." />
@@ -292,7 +353,13 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="10,0,0,0">
+                        <Border Grid.Column="1"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="10,0,0,0">
                             <StackPanel>
                                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Plataformas personalizadas" />
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="Tambien se guardan cifradas y quedan desacopladas del catalogo base." />
@@ -314,7 +381,12 @@
 
             <TabItem Header="Exportacion">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Border Background="{StaticResource CardBrush}" CornerRadius="16" Padding="18" Margin="0,12,0,0">
+                    <Border Background="{StaticResource CardBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="16"
+                            Padding="18"
+                            Margin="0,12,0,0">
                         <StackPanel>
                             <DockPanel LastChildFill="False">
                                 <StackPanel DockPanel.Dock="Left">
@@ -344,7 +416,7 @@
                                                 Padding="12"
                                                 CornerRadius="14"
                                                 Background="{StaticResource SurfaceBrush}"
-                                                BorderBrush="#16000000"
+                                                BorderBrush="{StaticResource CardBorderBrush}"
                                                 BorderThickness="1">
                                             <StackPanel>
                                                 <DockPanel LastChildFill="False">
