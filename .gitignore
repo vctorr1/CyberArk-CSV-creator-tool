@@ -19,4 +19,5 @@ infra-msbuild.txt
 redesign-build.txt
 tabs-build.txt
 tests-run.txt
-CyberArkCsvGenerator.Tests/
+release/lightweight-win11/
+release/standalone-win11/

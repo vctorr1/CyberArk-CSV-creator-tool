@@ -3,4 +3,5 @@
   <Project Path="CyberArkCsvGenerator.Application/CyberArkCsvGenerator.Application.csproj" />
   <Project Path="CyberArkCsvGenerator.Domain/CyberArkCsvGenerator.Domain.csproj" />
   <Project Path="CyberArkCsvGenerator.Infrastructure/CyberArkCsvGenerator.Infrastructure.csproj" />
+  <Project Path="CyberArkCsvGenerator.Tests/CyberArkCsvGenerator.Tests.csproj" />
 </Solution>
