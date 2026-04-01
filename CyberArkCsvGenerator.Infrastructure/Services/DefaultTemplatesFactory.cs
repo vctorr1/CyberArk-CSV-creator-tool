@@ -25,7 +25,6 @@ internal static class DefaultTemplatesFactory
                     {
                         Name = "adm",
                         UserNamePattern = "adm_{asset}_{index}",
-                        AccountNamePattern = "cuenta-{index}",
                         SafeName = "SAFE_WINDOWS_ADMIN",
                         AccountsPerAsset = 1,
                         DefaultFields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -37,7 +36,6 @@ internal static class DefaultTemplatesFactory
                     {
                         Name = "svc",
                         UserNamePattern = "svc_{asset}_{index}",
-                        AccountNamePattern = "cuenta-{index}",
                         SafeName = "SAFE_WINDOWS_SERVICE",
                         AccountsPerAsset = 1,
                         DefaultFields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -64,7 +62,6 @@ internal static class DefaultTemplatesFactory
                     {
                         Name = "rootadm",
                         UserNamePattern = "rootadm_{asset}_{index}",
-                        AccountNamePattern = "cuenta-{index}",
                         SafeName = "SAFE_UNIX_ROOT",
                         AccountsPerAsset = 1,
                         DefaultFields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)

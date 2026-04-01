@@ -568,7 +568,7 @@ public sealed class MainViewModel : ObservableObject
         };
 
         PrepareTemplate(template);
-        template.Groups.Add(CreateDefaultGroup("grupo", SafeSuggestions.FirstOrDefault() ?? "SAFE_NAME", "user_{asset}_{index}", "cuenta-{index}", "deviceType=Windows"));
+        template.Groups.Add(CreateDefaultGroup("grupo", SafeSuggestions.FirstOrDefault() ?? "SAFE_NAME", "user_{asset}_{index}", string.Empty, "deviceType=Windows"));
         Templates.Add(template);
         SelectedTemplate = template;
         StatusMessage = "Nueva plantilla creada.";
@@ -583,7 +583,7 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        SelectedTemplate.Groups.Add(CreateDefaultGroup("grupo", SafeSuggestions.FirstOrDefault() ?? "SAFE_NAME", "user_{asset}_{index}", "cuenta-{index}", string.Empty));
+        SelectedTemplate.Groups.Add(CreateDefaultGroup("grupo", SafeSuggestions.FirstOrDefault() ?? "SAFE_NAME", "user_{asset}_{index}", string.Empty, string.Empty));
         RaisePropertyChanged(nameof(TemplateSummary));
     }
 
@@ -635,14 +635,14 @@ public sealed class MainViewModel : ObservableObject
         };
     }
 
-    private AccountGroupTemplateItemViewModel CreateDefaultGroup(string name, string safe, string userPattern, string accountNamePattern, string defaultFields)
+    private AccountGroupTemplateItemViewModel CreateDefaultGroup(string name, string safe, string userPattern, string platformId, string defaultFields)
     {
         var group = new AccountGroupTemplateItemViewModel
         {
             Name = name,
             SafeName = safe,
             UserNamePattern = userPattern,
-            AccountNamePattern = accountNamePattern,
+            PlatformId = platformId,
             AccountsPerAsset = 1,
             DefaultFieldsInline = defaultFields
         };

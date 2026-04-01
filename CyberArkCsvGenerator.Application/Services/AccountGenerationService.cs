@@ -48,7 +48,9 @@ public sealed class AccountGenerationService : IAccountGenerationService
         string safeName,
         int sequence)
     {
-        var platformId = overrides.PlatformId ?? template.PlatformId;
+        var platformId = string.IsNullOrWhiteSpace(group.PlatformId)
+            ? overrides.PlatformId ?? template.PlatformId
+            : group.PlatformId;
         var fields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var field in template.CommonFields)
@@ -76,11 +78,7 @@ public sealed class AccountGenerationService : IAccountGenerationService
 
         if (!fields.ContainsKey("accountName"))
         {
-            var accountNamePattern = string.IsNullOrWhiteSpace(group.AccountNamePattern)
-                ? "cuenta-{index}"
-                : group.AccountNamePattern;
-
-            fields["accountName"] = ResolvePattern(accountNamePattern, asset.Value, group.Name, sequence, platformId);
+            fields["accountName"] = ResolvePattern("cuenta-{index}", asset.Value, group.Name, sequence, platformId);
         }
 
         var userNamePattern = string.IsNullOrWhiteSpace(group.UserNamePattern)

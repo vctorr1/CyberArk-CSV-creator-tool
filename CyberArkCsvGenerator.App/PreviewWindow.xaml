@@ -6,7 +6,7 @@
         Width="1380"
         MinHeight="620"
         MinWidth="1080">
-    <Grid Margin="18">
+    <Grid Margin="18" Background="{StaticResource WindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />

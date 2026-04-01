@@ -9,7 +9,7 @@
         Width="1660"
         MinWidth="1120"
         MinHeight="760">
-    <Grid Margin="20">
+    <Grid Margin="20" Background="{StaticResource WindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -23,17 +23,22 @@
                 CornerRadius="16"
                 Padding="14"
                 Margin="0,0,0,14">
-            <DockPanel>
+            <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left">
                     <TextBlock FontSize="22" FontWeight="SemiBold" Text="CyberArk CSV Generator" />
-                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}" Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+                    <TextBlock Margin="0,6,0,0"
+                               MaxWidth="620"
+                               Foreground="{StaticResource MutedBrush}"
+                               Text="{Binding StatusMessage}"
+                               TextWrapping="Wrap" />
                 </StackPanel>
                 <Border DockPanel.Dock="Right"
                         Background="{StaticResource AccentSoftBrush}"
                         BorderBrush="{StaticResource CardBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="12"
-                        Padding="12,8">
+                        Padding="12,8"
+                        HorizontalAlignment="Right">
                     <TextBlock Text="{Binding AssetSummary}" />
                 </Border>
             </DockPanel>
@@ -66,7 +71,7 @@
                                         Padding="12"
                                         Margin="0,0,0,14">
                                     <StackPanel>
-                                        <TextBlock FontWeight="SemiBold" Text="Ticket ITSM / AccountDescription" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Ticket ITSM / AccountDescription" />
                                         <TextBox Text="{Binding AccountDescription, UpdateSourceTrigger=PropertyChanged}" />
                                         <TextBlock Foreground="{StaticResource MutedBrush}" Text="Campo obligatorio. Se aplica a todas las cuentas del CSV y tambien al nombre del fichero exportado." />
                                     </StackPanel>
@@ -85,7 +90,7 @@
                                 </Border>
 
                                 <StackPanel Visibility="{Binding FileModeVisibility}">
-                                    <TextBlock FontWeight="SemiBold" Text="Archivo" />
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Archivo" />
                                     <Grid Margin="0,6,0,8">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -94,13 +99,13 @@
                                         <TextBox Grid.Column="0" Margin="0,0,8,0" Text="{Binding SelectedFilePath, UpdateSourceTrigger=PropertyChanged}" MinWidth="220" />
                                         <Button Grid.Column="1" Content="Examinar" Command="{Binding BrowseFileCommand}" />
                                     </Grid>
-                                    <TextBlock FontWeight="SemiBold" Text="Columna con servidores/IPs" />
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Columna con servidores/IPs" />
                                     <ComboBox ItemsSource="{Binding AvailableColumns}" SelectedItem="{Binding SelectedColumnName}" />
                                     <Button Content="Previsualizar archivo" Command="{Binding PreviewFileCommand}" />
                                 </StackPanel>
 
                                 <StackPanel Visibility="{Binding ManualModeVisibility}">
-                                    <TextBlock FontWeight="SemiBold" Text="Lista manual" />
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Lista manual" />
                                     <TextBlock Margin="0,4,0,8" Foreground="{StaticResource MutedBrush}" Text="Una linea por hostname o IP. Ejemplo: srv01 o 10.10.20.5" />
                                     <TextBox Height="230" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Text="{Binding ManualInput, UpdateSourceTrigger=PropertyChanged}" />
                                     <CheckBox Content="Quitar duplicados automaticamente" IsChecked="{Binding RemoveDuplicates}" />
@@ -136,16 +141,22 @@
                                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Preparacion de ejecucion" />
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="Selecciona la plantilla, revisa los ajustes y abre la preview editable en una ventana independiente." />
 
-                                <TextBlock FontWeight="SemiBold" Text="Plantilla activa" />
-                                <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" DisplayMemberPath="Name" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Plantilla activa" />
+                                <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
 
-                                <TextBlock FontWeight="SemiBold" Text="Plataforma final" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Plataforma final" />
                                 <ComboBox ItemsSource="{Binding PlatformSuggestions}" Text="{Binding OverridePlatformId, UpdateSourceTrigger=PropertyChanged}" IsEditable="True" />
 
-                                <TextBlock FontWeight="SemiBold" Text="Safe global opcional" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Safe global opcional" />
                                 <ComboBox ItemsSource="{Binding SafeSuggestions}" Text="{Binding GlobalSafeOverride, UpdateSourceTrigger=PropertyChanged}" IsEditable="True" />
 
-                                <TextBlock FontWeight="SemiBold" Text="Forzar mismo numero de cuentas por grupo" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Forzar mismo numero de cuentas por grupo" />
                                 <TextBox Text="{Binding AccountsPerGroupOverride, UpdateSourceTrigger=PropertyChanged}" />
 
                                 <Expander Header="Overrides avanzados de ejecución" Margin="0,6,0,0">
@@ -203,13 +214,13 @@
                                     </WrapPanel>
                                 </DockPanel>
 
-                                <TextBlock Margin="0,16,0,0" FontWeight="SemiBold" Text="Nombre de la plantilla" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" Margin="0,16,0,6" FontWeight="SemiBold" Text="Nombre de la plantilla" />
                                 <TextBox Text="{Binding SelectedTemplate.Name, UpdateSourceTrigger=PropertyChanged}" />
 
                                 <TextBlock FontWeight="SemiBold" Text="Descripción" />
                                 <TextBox Text="{Binding SelectedTemplate.Description, UpdateSourceTrigger=PropertyChanged}" />
 
-                                <TextBlock FontWeight="SemiBold" Text="Platform ID por defecto" />
+                                <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Platform ID por defecto" />
                                 <TextBox Text="{Binding SelectedTemplate.PlatformId, UpdateSourceTrigger=PropertyChanged}" />
 
                                 <Expander Header="Campos comunes avanzados de la plantilla" Margin="0,6,0,0">
@@ -229,9 +240,14 @@
                                 Padding="18"
                                 Margin="10,0,0,0">
                             <StackPanel>
-                                <DockPanel>
+                                <DockPanel LastChildFill="False">
                                     <TextBlock DockPanel.Dock="Left" FontSize="20" FontWeight="SemiBold" Text="Grupos de cuentas" />
-                                    <Button DockPanel.Dock="Right" Content="Anadir grupo" Command="{Binding AddGroupCommand}" />
+                                    <Button DockPanel.Dock="Right"
+                                            Content="Anadir grupo"
+                                            Command="{Binding AddGroupCommand}"
+                                            HorizontalAlignment="Right"
+                                            MinWidth="130"
+                                            Width="130" />
                                 </DockPanel>
                                 <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedBrush}" Text="Cada tarjeta representa un grupo. El control de cantidad y los safes siguen el mismo patron visual que el resto de la aplicacion." />
 
@@ -260,31 +276,33 @@
                                                         </Grid.RowDefinitions>
 
                                                         <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
-                                                            <TextBlock FontWeight="SemiBold" Text="Nombre corto del grupo" />
+                                                            <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Nombre corto del grupo" />
                                                             <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
                                                         </StackPanel>
 
                                                         <StackPanel Grid.Row="0" Grid.Column="1">
-                                                            <TextBlock FontWeight="SemiBold" Text="Safe para este grupo" />
+                                                            <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Safe para este grupo" />
                                                             <ComboBox ItemsSource="{Binding DataContext.SafeSuggestions, RelativeSource={RelativeSource AncestorType=Window}}"
                                                                       Text="{Binding SafeName, UpdateSourceTrigger=PropertyChanged}"
                                                                       IsEditable="True" />
                                                         </StackPanel>
 
                                                         <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
-                                                            <TextBlock FontWeight="SemiBold" Text="Patrón de usuario" />
+                                                            <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Patrón de usuario" />
                                                             <TextBox Text="{Binding UserNamePattern, UpdateSourceTrigger=PropertyChanged}" />
                                                             <TextBlock Foreground="{StaticResource MutedBrush}" Text="Usa {asset}, {group}, {index} o {platform}" />
                                                         </StackPanel>
 
                                                         <StackPanel Grid.Row="1" Grid.Column="1">
-                                                            <TextBlock FontWeight="SemiBold" Text="Patrón de accountName" />
-                                                            <TextBox Text="{Binding AccountNamePattern, UpdateSourceTrigger=PropertyChanged}" />
-                                                            <TextBlock Foreground="{StaticResource MutedBrush}" Text="Por defecto: cuenta-{index}. Puede quedar vacío." />
+                                                            <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Plataforma para este grupo" />
+                                                            <ComboBox ItemsSource="{Binding DataContext.PlatformSuggestions, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                      Text="{Binding PlatformId, UpdateSourceTrigger=PropertyChanged}"
+                                                                      IsEditable="True" />
+                                                            <TextBlock Foreground="{StaticResource MutedBrush}" Text="Opcional. Si queda vacio, usara la plataforma general del CSV." />
                                                         </StackPanel>
 
                                                         <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,12,0">
-                                                            <TextBlock FontWeight="SemiBold" Text="Numero de cuentas por activo" />
+                                                            <TextBlock Style="{StaticResource FormLabelStyle}" FontWeight="SemiBold" Text="Numero de cuentas por activo" />
                                                             <Border Background="{StaticResource InputBackgroundBrush}" BorderBrush="{StaticResource InputBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="8">
                                                                 <Grid>
                                                                     <Grid.ColumnDefinitions>
@@ -328,6 +346,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="0.9*" />
                         </Grid.ColumnDefinitions>
 
                         <Border Grid.Column="0"
@@ -373,6 +392,34 @@
                                 </Grid>
                                 <ListBox ItemsSource="{Binding CustomPlatforms}" SelectedItem="{Binding SelectedCustomPlatform}" MinHeight="220" />
                                 <Button Margin="0,10,0,0" Content="Eliminar plataforma seleccionada" Command="{Binding RemoveCustomPlatformCommand}" Style="{StaticResource DangerButtonStyle}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                Background="{StaticResource CardBrush}"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="18"
+                                Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Plantillas existentes" />
+                                <TextBlock Margin="0,6,0,14"
+                                           Foreground="{StaticResource MutedBrush}"
+                                           Text="Vista rapida de plantillas guardadas para seleccionarlas o eliminarlas." />
+                                <ListBox ItemsSource="{Binding Templates}"
+                                         SelectedItem="{Binding SelectedTemplate}"
+                                         MinHeight="220">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <Button Margin="0,10,0,0"
+                                        Content="Eliminar plantilla seleccionada"
+                                        Command="{Binding DeleteTemplateCommand}"
+                                        Style="{StaticResource DangerButtonStyle}" />
                             </StackPanel>
                         </Border>
                     </Grid>

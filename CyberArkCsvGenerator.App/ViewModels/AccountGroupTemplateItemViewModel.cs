@@ -7,7 +7,7 @@ public sealed class AccountGroupTemplateItemViewModel : ObservableObject
     private Action<AccountGroupTemplateItemViewModel>? removeAction;
     private string name = string.Empty;
     private string userNamePattern = string.Empty;
-    private string accountNamePattern = "cuenta-{index}";
+    private string platformId = string.Empty;
     private string safeName = string.Empty;
     private int accountsPerAsset = 1;
     private string defaultFieldsInline = string.Empty;
@@ -42,10 +42,16 @@ public sealed class AccountGroupTemplateItemViewModel : ObservableObject
         set => SetProperty(ref userNamePattern, value);
     }
 
-    public string AccountNamePattern
+    public string PlatformId
     {
-        get => accountNamePattern;
-        set => SetProperty(ref accountNamePattern, value);
+        get => platformId;
+        set
+        {
+            if (SetProperty(ref platformId, value))
+            {
+                RaisePropertyChanged(nameof(GroupSummary));
+            }
+        }
     }
 
     public string SafeName
@@ -78,7 +84,9 @@ public sealed class AccountGroupTemplateItemViewModel : ObservableObject
         set => SetProperty(ref defaultFieldsInline, value);
     }
 
-    public string GroupSummary => $"{AccountsPerAsset} cuenta(s) por activo en safe {SafeName}";
+    public string GroupSummary => string.IsNullOrWhiteSpace(PlatformId)
+        ? $"{AccountsPerAsset} cuenta(s) por activo en safe {SafeName}"
+        : $"{AccountsPerAsset} cuenta(s) por activo en safe {SafeName} y plataforma {PlatformId}";
 
     public void AttachActions(Action<AccountGroupTemplateItemViewModel> removeAction)
     {
@@ -93,7 +101,7 @@ public sealed class AccountGroupTemplateItemViewModel : ObservableObject
             Id = model.Id,
             Name = model.Name,
             UserNamePattern = model.UserNamePattern,
-            AccountNamePattern = string.IsNullOrWhiteSpace(model.AccountNamePattern) ? "cuenta-{index}" : model.AccountNamePattern,
+            PlatformId = model.PlatformId,
             SafeName = model.SafeName,
             AccountsPerAsset = model.AccountsPerAsset,
             DefaultFieldsInline = string.Join("; ", model.DefaultFields.Select(pair => $"{pair.Key}={pair.Value}"))
@@ -107,7 +115,7 @@ public sealed class AccountGroupTemplateItemViewModel : ObservableObject
             Id = Id,
             Name = Name.Trim(),
             UserNamePattern = UserNamePattern.Trim(),
-            AccountNamePattern = string.IsNullOrWhiteSpace(AccountNamePattern) ? string.Empty : AccountNamePattern.Trim(),
+            PlatformId = PlatformId.Trim(),
             SafeName = SafeName.Trim(),
             AccountsPerAsset = AccountsPerAsset,
             DefaultFields = DictionaryParser.ParseInline(DefaultFieldsInline)
